@@ -1,0 +1,19 @@
+cp /workspace/PaddleOCR/configs/rec/PP-OCRv4/PP-OCRv4_mobile_rec.yml /workspace/PaddleOCR/configs/rec/PP-OCRv4/math_rec.yml
+
+cd /workspace/PaddleOCR
+
+python tools/train.py -c /workspace/PaddleOCR/configs/rec/PP-OCRv4/math_rec.yml
+
+
+python tools/export_model.py \
+    -c configs/rec/PP-OCRv4/math_rec.yml \
+    -o Global.pretrained_model=/workspace/PaddleOCR/output/rec_ppocr_v4/best_accuracy \
+    Global.save_inference_dir=./inference/math_rec
+
+命令测试
+python tools/infer/predict_rec.py \
+    --image_dir="/workspace/PaddleOCR/dataset/rec_crop_images/3_25.jpg" \
+    --rec_model_dir="./inference/math_rec" \
+    --rec_char_dict_path="/workspace/PaddleOCR/ppocr/utils/dict/my_dict.txt" \
+    --rec_image_shape="3, 48, 320" \
+    --use_space_char=False

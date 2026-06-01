@@ -1,0 +1,237 @@
+# ============================================
+# Python
+# ============================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+mlruns/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff
+instance/
+.webassets-cache
+
+# Scrapy stuff
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# Profiling
+*.pclprof
+
+# pyenv
+.python-version
+
+# PEP 582
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# ============================================
+# 环境 & IDE
+# ============================================
+.env
+.venv
+.idea
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+my_env/
+
+# Spyder
+.spyderproject
+.spyproject
+
+# Rope
+.ropeproject
+
+# ============================================
+# JuiceFS 分布式文件系统元数据（自动生成，勿上传）
+# ============================================
+*.metadata
+
+# ============================================
+# 操作系统
+# ============================================
+.DS_Store
+Thumbs.db
+
+# ============================================
+# Core Dump（崩溃转储）
+# ============================================
+core.*
+
+# ============================================
+# 模型权重 & 训练产物
+# ============================================
+weights/
+*.weights
+*.pt
+*.pth
+*.ts
+*.pb
+*.onnx
+*.engine
+*.mlmodel
+*.mlpackage
+*.torchscript
+*.tflite
+*.h5
+*.mnn
+*_saved_model/
+*_web_model/
+*_openvino_model/
+*_paddle_model/
+*_ncnn_model/
+*_imx_model/
+pnnx*
+*.rknn
+
+# ============================================
+# 训练 + 推理输出
+# ============================================
+runs/
+wandb/
+inference_crops/
+
+# ============================================
+# 数据集 & 中间产物
+# ============================================
+/datasets
+PaddleOCR/dataset/
+PaddleOCR/output/
+PaddleOCR/pretrain_models/
+PaddleOCR/inference/
+
+# ============================================
+# 评估输出 CSV（体积大）
+# ============================================
+evaluation_results*.csv
+
+# ============================================
+# 调试产物
+# ============================================
+debug_compare.jpg
+result_graded.jpg
+extracted_*.json
+eval_charts.png
+
+# ============================================
+# Rust 工具链缓存
+# ============================================
+.cargo/
+
+# ============================================
+# 推理模型文件（体积大，需单独下载）
+# ============================================
+my_project/models/
+*.pdmodel
+*.pdiparams
+*.pdiparams.info
+
+# ============================================
+# 测试裁剪图片
+# ============================================
+my_yolo_project/crop/
+my_yolo_project/cat.jpeg
+my_yolo_project/.dockerignore
+my_yolo_project/.github/
+my_yolo_project/.vscode/
+my_yolo_project/CITATION.cff
+my_yolo_project/CONTRIBUTING.md
+my_yolo_project/LICENSE
+my_yolo_project/README.md
+my_yolo_project/README.zh-CN.md
+my_yolo_project/calibration_*.npy
+
+# ============================================
+# 数据集（不要上传图片和标注）
+# ============================================
+my_yolo_project/divided_data*/
+processed/
+yolo-label/
+divided_data1/
+
+# ============================================
+# 文档（旧版 fork 残留）
+# ============================================
+my_yolo_project/docs/
+my_yolo_project/docker/
+my_yolo_project/mkdocs.yml
+my_yolo_project/.readthedocs.yaml

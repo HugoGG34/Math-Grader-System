@@ -1,0 +1,8 @@
+train: divided_data2/train/images  
+val: divided_data2/val/images
+test: divided_data2/test/images
+ 
+nc: 1
+
+# Classes
+names: ['算式']

@@ -1,0 +1,1 @@
+yolo detect val model=runs/detect/train2/weights/best.pt data=data.yaml split=test
