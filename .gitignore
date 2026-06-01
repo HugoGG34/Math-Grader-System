@@ -200,7 +200,9 @@ eval_charts.png
 # ============================================
 # 推理模型文件（体积大，需单独下载）
 # ============================================
-my_project/models/
+my_project/models/*
+!my_project/models/keys.txt
+my_project/models/ocr_inference/
 *.pdmodel
 *.pdiparams
 *.pdiparams.info
