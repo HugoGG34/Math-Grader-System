@@ -1,49 +1,47 @@
 # Math Grader System
 
-An end-to-end math equation detection, recognition, and auto-grading system powered by **YOLOv11-OBB + PaddleOCR + SymPy**. Designed for exam paper scanning, homework grading, and similar scenarios — it locates equations in images, extracts text via OCR, and judges correctness through symbolic computation.
+An end-to-end math equation detection, recognition, and auto-grading system powered by **YOLOv11-OBB + PaddleOCR + SymPy**. Designed for exam paper scanning and homework grading — it locates equations in images, extracts text via OCR, and judges correctness through symbolic computation.
 
 ## Project Structure
 
 ```
 .
-├── main.py                      # Core engine: MathGraderSystem (detection + OCR + grading)
-├── evaluate_ultra.py            # Batch evaluation: performance metrics (Precision/Recall/F1/OCR Acc)
-├── check_recall.py              # Recall checker: identify missed detections
-├── extract_test.py              # Test set JSON builder: extract test subset from full annotations
-├── clean_json.py                # JSON data cleaning (dedup, validation)
-├── clean_json2.py               # JSON data cleaning (enhanced)
-├── find_json_data.py            # JSON data lookup utility
-├── debug_compare.py             # Debug comparison script
-├── performance_report.txt       # Sample performance report
-├── 模型出错范例                   # Known failure cases log
+├── my_project/                              # Final integrated web app (Streamlit)
+│   ├── app.py                               #   Streamlit entry point
+│   ├── core_logic.py                        #   Business logic
+│   └── requirement.txt                      #   Dependencies
 │
-├── my_yolo_project/             # YOLO training & data processing
-│   ├── train.py                 # YOLOv11 object detection training
-│   ├── train2.py                # YOLOv11-OBB oriented bounding box training
-│   ├── divide.py                # Dataset splitting (train/val/test)
-│   ├── divide2.py               # Dataset splitting (OBB-aware)
-│   ├── datapreprocessing.py     # Image preprocessing (denoise/deskew/binarize)
-│   ├── datapreprocessing2.py    # Image preprocessing (enhanced)
-│   ├── convert_to_obb.py        # Label format conversion (xyxy → OBB)
-│   ├── inference_pipeline.py    # Inference + crop pipeline
-│   ├── prune_yolo.py            # YOLO model pruning
-│   ├── basic_app.py             # Gradio basic web app
-│   └── advanced_app.py          # Gradio advanced web app
+├── my_yolo_project/                         # YOLO training & data pipeline
+│   ├── divide.py                            #   Dataset splitting (train/val/test)
+│   ├── divide2.py                           #   Dataset splitting (OBB-aware)
+│   ├── test-obb.py                          #   YOLO-OBB training script
+│   ├── train.py                             #   YOLOv11 detection training
+│   ├── train2.py                            #   YOLOv11-OBB training (alt)
+│   ├── convert_to_obb.py                    #   Label format conversion (xyxy → OBB)
+│   ├── datapreprocessing.py                 #   Image preprocessing (denoise/deskew/binarize)
+│   ├── datapreprocessing2.py                #   Image preprocessing (enhanced)
+│   ├── inference_pipeline.py                #   Inference + crop pipeline
+│   ├── prune_yolo.py                        #   Model pruning
+│   ├── basic_app.py                         #   Gradio basic web app
+│   ├── advanced_app.py                      #   Gradio advanced web app
+│   └── divided_data4/                       #   YOLO-OBB training dataset (images + labels)
 │
-├── my_project/                  # Streamlit web frontend
-│   ├── app.py                   # Streamlit entry point
-│   ├── core_logic.py            # Business logic
-│   └── requirement.txt          # Dependencies
+├── PaddleOCR/                               # PaddleOCR engine & training
+│   ├── configs/rec/PP-OCRv4/math_rec.yml    #   PaddleOCR training config
+│   ├── dataset/paddle_aligned/              #   PaddleOCR training data
+│   ├── ppocr/utils/dict/my_dict.txt         #   Custom char dictionary
+│   └── tools/train.py                       #   Training entry point
 │
-├── PaddleOCR/                   # PaddleOCR models & tools
-│   ├── scan.py                  # Document scan preprocessing
-│   ├── croping.py               # Cropping utility
-│   ├── align_paddle_data.py     # Data alignment
-│   ├── clean.py                 # Data cleaning
-│   ├── ppocr/                   # OCR dictionary configs
-│   └── inference/               # Inference models
+├── evaluate_ultra.py                        # Integrated evaluation script
+├── main.py                                  # Core engine: MathGraderSystem (detect + OCR + grade)
+├── check_recall.py                          # Recall checker: identify missed detections
+├── extract_test.py                          # Test set JSON builder from full annotations
+├── find_json_data.py                        # JSON data lookup utility
+├── debug_compare.py                         # Debug comparison script
+├── 报告.ipynb                               # Jupyter evaluation report
+├── 模型出错范例                              # Known failure cases log
 │
-└── 原始版本脚本/                  # Historical script backups
+└── 原始版本脚本/                              # Historical script backups
     ├── main脚本/
     ├── evaluate脚本/
     └── 清理json文件脚本/
@@ -66,6 +64,11 @@ An end-to-end math equation detection, recognition, and auto-grading system powe
 
 ## Quick Start
 
+> **Important:** This project requires a virtual environment. Before running any command, activate it:
+> ```bash
+> source /workspace/my_env/bin/activate
+> ```
+
 ### Requirements
 
 - Python 3.10+
@@ -76,10 +79,17 @@ An end-to-end math equation detection, recognition, and auto-grading system powe
 ```bash
 # Core
 pip install ultralytics paddleocr paddlepaddle opencv-python sympy
-# Web apps
-pip install streamlit gradio
+# Web app
+pip install streamlit
 # Utilities
 pip install numpy shapely matplotlib
+```
+
+### Launch Web Interface
+
+```bash
+cd my_project
+streamlit run app.py
 ```
 
 ### Single Image Inference
@@ -101,6 +111,8 @@ system.run("test_image.jpg")
 ```python
 from evaluate_ultra import evaluate_system
 
+# Use the test set JSON:
+#   PaddleOCR/dataset/test_set_labels-final.json
 evaluate_system(
     system=system,
     json_path="PaddleOCR/dataset/test_set_labels-final.json",
@@ -112,13 +124,16 @@ Outputs:
 - `performance_report.txt` — Text report (Precision / Recall / F1 / OCR Acc / Grading Acc)
 - `eval_charts.png` — Visualization charts
 
-### Launch Web Interface
+## Models & Datasets
 
-```bash
-# Streamlit version
-cd my_project
-streamlit run app.py
-```
+| Component | Path | Note |
+|-----------|------|------|
+| **YOLO-OBB model** | `my_yolo_project/runs/obb/train2/weights/best.pt` | Trained rotated detection model |
+| **YOLO-OBB training data** | `my_yolo_project/divided_data4/` | Labeled with OBB annotations |
+| **PaddleOCR model** | `PaddleOCR/output/rec_ppocr_v4/` | Trained math formula recognition model |
+| **PaddleOCR training data** | `PaddleOCR/dataset/paddle_aligned/` | Aligned text-line images for OCR training |
+| **PaddleOCR training config** | `PaddleOCR/configs/rec/PP-OCRv4/math_rec.yml` | SVTR_LCNet math formula training config |
+| **Evaluation dataset** | `PaddleOCR/dataset/test_set_labels-final.json` | Label Studio annotated test set |
 
 ## Metrics
 
@@ -160,6 +175,14 @@ Labeled with [Label Studio](https://labelstud.io/), exported as JSON:
 }
 ```
 
+### Data Cleaning
+
+```bash
+python 原始版本脚本/清理json文件脚本/clean_json1.py   # Deduplication
+python 原始版本脚本/清理json文件脚本/clean_json2.py   # Validation
+python 原始版本脚本/清理json文件脚本/clean_json_3.py  # Final cleanup
+```
+
 ### Dataset Splitting
 
 ```bash
@@ -167,10 +190,18 @@ cd my_yolo_project
 python divide.py  # 80% train / 10% val / 10% test
 ```
 
-### Image Preprocessing
+### YOLO-OBB Training
 
 ```bash
-python my_yolo_project/datapreprocessing.py  # denoise / deskew / binarize + label sync
+cd my_yolo_project
+python test-obb.py
+```
+
+### PaddleOCR Training
+
+```bash
+cd PaddleOCR
+python tools/train.py -c configs/rec/PP-OCRv4/math_rec.yml
 ```
 
 ## Known Issues
@@ -189,7 +220,7 @@ See `模型出错范例` for details.
 - [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) — OCR text recognition (SVTR_LCNet)
 - [SymPy](https://www.sympy.org/) — Symbolic math engine
 - [OpenCV](https://opencv.org/) — Image processing & perspective correction
-- [Streamlit](https://streamlit.io/) / [Gradio](https://www.gradio.app/) — Web interfaces
+- [Streamlit](https://streamlit.io/) — Web interface
 
 ## License
 
