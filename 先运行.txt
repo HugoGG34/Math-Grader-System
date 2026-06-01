@@ -1,0 +1,8 @@
+运行程序前
+source /workspace/my_env/bin/activate
+
+cd my_project
+streamlit run app.py
+
+退出虚拟环境
+deactivate
